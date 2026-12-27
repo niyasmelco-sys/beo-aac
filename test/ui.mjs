@@ -54,7 +54,7 @@ for (const [name, [width, height]] of Object.entries(sizes)) {
     await p.locator('header .btn').click(); if (await p.locator('.topics').count()) await p.locator('header .btn').click()
   }
   await tap('[data-game=build]'); await fits('build'); await shot('8-build')
-  for (const w of await p.locator('.slot b').allInnerTexts()) { await p.locator('.choices .tile:enabled').filter({ has: p.getByText(w, { exact: true }) }).first().click(); await p.waitForTimeout(320) }
+  for (const w of await p.locator('.slot b').allInnerTexts()) { await p.locator('.choices .tile:enabled').filter({ has: p.getByText(w.replace(/-(?=\S)/g, '-\u2060'), { exact: true }) }).first().click(); await p.waitForTimeout(320) }
   await p.waitForSelector('.build .scene'); await p.locator('header .btn').click()
   await tap('[data-game=sounds]'); await p.waitForTimeout(700); await fits('sounds'); await shot('9-sounds'); await p.locator('.letters button', { hasText: 'th' }).click(); await p.waitForTimeout(900); await p.locator('.mouth').screenshot({ path: `${out}/${name}-mouth-th.png` })
   // Plan
