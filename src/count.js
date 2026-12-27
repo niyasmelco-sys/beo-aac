@@ -2,7 +2,7 @@ import { Capacitor } from '@capacitor/core'
 
 // Anonymous count of opens and installs for the public web address only, never in the store apps.
 // CODE is the site code of a GoatCounter account (CODE.goatcounter.com). Empty means nothing is counted.
-export const CODE = import.meta.env.VITE_COUNT_CODE ?? ''
+export const CODE = import.meta.env.VITE_COUNT_CODE ?? 'mohamedbeo'
 const HOST = import.meta.env.VITE_COUNT_HOST ?? 'niyasmelco-sys.github.io'
 export const counting = !!CODE && !Capacitor.isNativePlatform() && location.hostname === HOST
 
