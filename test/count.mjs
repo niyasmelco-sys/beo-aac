@@ -22,11 +22,11 @@ const visit = async (url, { init, ready = true } = {}) => {
 }
 const url = await make('test-code'), off = await make('')
 let v = await visit(url)
-assert.deepEqual(v.names(), ['app-opened-indonesian']); assert.equal(v.hits[0].ref, undefined)
+assert.deepEqual(v.names(), ['beo-opened-indonesian']); assert.equal(v.hits[0].ref, undefined)
 const u = new URL(v.hits[0].url); assert.equal(u.host, 'test-code.goatcounter.com'); assert.deepEqual([...u.searchParams.keys()], ['p', 'e', 'rnd'])
 await v.p.click('[data-word=want]'); await v.p.reload(); await v.p.waitForTimeout(700); assert.equal(v.hits.length, 1) // once a day, and never the words
 await v.p.evaluate(() => { dispatchEvent(new Event('appinstalled')) }); await v.p.waitForTimeout(300); await v.p.evaluate(() => dispatchEvent(new Event('appinstalled'))); await v.p.waitForTimeout(200)
-assert.deepEqual(v.names(), ['app-opened-indonesian', 'app-installed'])
+assert.deepEqual(v.names(), ['beo-opened-indonesian', 'beo-installed'])
 v = await visit(url, { ready: false }); v.state.up = false; await v.start(); v.state.up = true; await v.p.reload(); await v.p.waitForTimeout(700); assert.equal(v.hits.length, 2) // tried again after no internet
 v = await visit(url, { init: () => localStorage.setItem('beo-count', 'off') }); assert.equal(v.hits.length, 0)
 v = await visit(url, { init: () => Object.defineProperty(navigator, 'globalPrivacyControl', { value: true }) }); assert.equal(v.hits.length, 0)

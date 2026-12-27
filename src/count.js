@@ -2,7 +2,7 @@ import { Capacitor } from '@capacitor/core'
 
 // Anonymous count of opens and installs for the public web address only, never in the store apps.
 // CODE is the site code of a GoatCounter account (CODE.goatcounter.com). Empty means nothing is counted.
-export const CODE = import.meta.env.VITE_COUNT_CODE ?? ''
+export const CODE = import.meta.env.VITE_COUNT_CODE ?? 'beo-aac'
 const HOST = import.meta.env.VITE_COUNT_HOST ?? 'niyasmelco-sys.github.io'
 export const counting = !!CODE && !Capacitor.isNativePlatform() && location.hostname === HOST
 
@@ -20,12 +20,12 @@ const send = (name, done) => {
   i.referrerPolicy = 'no-referrer'; i.onload = done
   i.src = `https://${CODE}.goatcounter.com/count?${new URLSearchParams({ p: name, e: 'true', rnd: Math.random().toString(36).slice(2, 8) })}`
 }
-const installed = () => get('installed') || send('app-installed', () => put('installed', '1'))
+const installed = () => get('installed') || send('beo-installed', () => put('installed', '1'))
 
 export function startCounting(lang) {
   if (!counting) return
   addEventListener('appinstalled', installed)
   if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) installed() // iPhones only tell us this way
   const today = new Date().toDateString()
-  if (get('day') !== today) send('app-opened-' + (lang === 'id' ? 'indonesian' : 'english'), () => put('day', today))
+  if (get('day') !== today) send('beo-opened-' + (lang === 'id' ? 'indonesian' : 'english'), () => put('day', today))
 }
