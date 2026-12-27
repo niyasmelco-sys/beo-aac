@@ -1,0 +1,7 @@
+{
+  "appId": "com.beoaac.app",
+  "appName": "Beo",
+  "webDir": "dist",
+  "backgroundColor": "#4a2338",
+  "plugins": { "SplashScreen": { "launchAutoHide": false, "backgroundColor": "#7fd6c8", "showSpinner": false } }
+}

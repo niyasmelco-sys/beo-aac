@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Beo</string>
+    <string name="title_activity_main">Beo</string>
+    <string name="package_name">com.beoaac.app</string>
+    <string name="custom_url_scheme">com.beoaac.app</string>
+</resources>
